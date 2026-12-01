@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <file type="web" url="file://$PROJECT_DIR$/2015/kotlin" />
+    <file type="web" url="file://$PROJECT_DIR$/2023/kotlin" />
+    <file type="web" url="file://$PROJECT_DIR$/2024/kotlin" />
+    <file type="web" url="file://$PROJECT_DIR$/2025/kotlin" />
+    <file type="web" url="file://$PROJECT_DIR$/2026/kotlin" />
+  </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_21" project-jdk-name="corretto-24" project-jdk-type="JavaSDK" />
 </project>
