@@ -1,32 +1,29 @@
 package template
 
 import utils.parseInput
-import utils.println
-
+import utils.solve
+import utils.testSolution
 
 fun main() {
-    val part1Expected = 1
-    val part2Expected = 1
+    // null = not known yet, the check is skipped
+    val part1Expected: Long? = null
+    val part2Expected: Long? = null
 
-    fun part1(input: List<String>): Int {
-        return 1
+    fun part1(input: List<String>): Long {
+        return 0
     }
 
-    fun part2(input: List<String>): Int {
-        return 1
+    fun part2(input: List<String>): Long {
+        return 0
     }
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = parseInput("test")
-    val part1Result = part1(testInput)
-    check(part1Result == part1Expected) { "expected $part1Expected, got $part1Result" }
-
-    // Read the input from the `src/Day01.txt` file.
+    val example = parseInput("example1")
     val input = parseInput("input")
-    part1(input).println("part1")
 
-    val part2Result = part2(testInput)
-    check(part2Result == part2Expected) { "expected $part2Expected, got $part2Result" }
+    testSolution(::part1, example, part1Expected, "part1 example")
+    solve("part1", ::part1, input)
 
-    part2(input).println("part2")
+    // The part 2 example often differs: refetch (./gradlew fetch) and use example2
+    testSolution(::part2, example, part2Expected, "part2 example")
+    solve("part2", ::part2, input)
 }
