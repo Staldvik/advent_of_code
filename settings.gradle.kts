@@ -1,6 +1,6 @@
 rootProject.name = "advent-of-code"
 
-include("common")
+include("common", "tools")
 
 dependencyResolutionManagement {
     repositories {
