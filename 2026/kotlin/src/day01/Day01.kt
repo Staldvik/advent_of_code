@@ -1,6 +1,7 @@
 package day01
 
 import utils.parseInput
+import utils.testSolution
 
 fun main() {
     val part1Expected = 186276
@@ -16,11 +17,6 @@ fun main() {
         val grouped = input.groupBy { it }
         return grouped.entries.sortedBy { (_, value) -> value.size }.take(3)
             .fold(1) { acc, entry -> acc * entry.key.toInt() }
-    }
-
-    fun testSolution(solver: (List<String>) -> Int, input: List<String>, expected: Int) {
-        val result = solver(input)
-        check(result == expected) { "Expected $expected but got $result" }
     }
 
     // Or read a large test input from the `src/Day01_test.txt` file:

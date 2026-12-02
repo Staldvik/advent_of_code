@@ -1,5 +1,7 @@
 rootProject.name = "advent-of-code"
 
+include("common")
+
 dependencyResolutionManagement {
     repositories {
         mavenCentral()

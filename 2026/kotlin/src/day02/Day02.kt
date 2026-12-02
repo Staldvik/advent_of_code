@@ -1,6 +1,7 @@
 package day02
 
 import utils.parseInput
+import utils.testSolution
 import utils.println
 
 val PATTERN = "roygbv"
@@ -54,11 +55,6 @@ fun main() {
 
         pos.println("Pos")
         return pos;
-    }
-
-    fun testSolution(solver: (List<String>) -> Int, input: List<String>, expected: Int) {
-        val result = solver(input)
-        check(result == expected) { "Expected $expected but got $result" }
     }
 
     // Or read a large test input from the `src/Day01_test.txt` file:
