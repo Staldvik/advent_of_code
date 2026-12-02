@@ -18,3 +18,10 @@ example*.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# gradle / kotlin
+.gradle/
+build/
+.kotlin/
+local.properties
+# older years kept inputs next to the code
+/*/kotlin/src/**/*.txt
