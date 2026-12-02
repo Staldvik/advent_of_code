@@ -25,3 +25,8 @@ build/
 local.properties
 # older years kept inputs next to the code
 /*/kotlin/src/**/*.txt
+# clojure / leiningen
+target/
+.lein-*
+.nrepl-port
+.cpcache/

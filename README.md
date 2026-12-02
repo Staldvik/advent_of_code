@@ -16,3 +16,14 @@ Files land in `<year>/files/dayXX/` (git-ignored). Examples are never overwritte
 ## New year
 
 Copy `2026/kotlin/build.gradle.kts` and `2026/kotlin/src/template/` into `<year>/kotlin/`. The module is picked up automatically.
+
+## Clojure (2026)
+
+`2026/clojure` is a Leiningen project that reads the same `2026/files/dayXX/` inputs (day taken from the namespace `aoc.dayXX`).
+
+```fish
+cd 2026/clojure
+cp src/aoc/template.clj src/aoc/day03.clj   # then rename the ns to aoc.day03
+lein run -m aoc.day03
+lein test
+```
