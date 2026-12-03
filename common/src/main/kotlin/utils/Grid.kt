@@ -1,5 +1,9 @@
 package utils
 
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.sign
+
 data class Dir(val dy: Int, val dx: Int) {
     fun print() {
         when (this) {
@@ -76,8 +80,25 @@ data class Pos(val y: Int, val x: Int) {
     }
 
     fun isWithin(grid: Grid) = grid.grid.getOrNull(this.y)?.getOrNull(this.x) != null
-    fun getDirTo(pos: Pos) = Dir.allDirs.find { dir -> this.moveDir(dir) == pos }
-    fun getDistTo(pos: Pos) = Dir(pos.y - this.y, pos.x - this.x)
+
+    fun getDirTo(pos: Pos) = Dir.allDirs.find { dir ->
+        val dx = pos.x - this.x
+        val dy = pos.y - this.y
+
+        if (abs(dx) > 1 || abs(dy) > 1) {
+            if (dx != dy) return@find false
+        }
+
+        (pos.x - this.x).sign == dir.dx && (pos.y - this.y).sign == dir.dy
+    }
+
+    fun getDistTo(pos: Pos, withDiagonal: Boolean = false): Int {
+        if (withDiagonal) {
+            return max(abs(this.x - pos.x), abs(this.y - pos.y))
+        }
+
+        return abs(pos.x - this.x) + abs(pos.y - this.y)
+    }
 }
 
 
