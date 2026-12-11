@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BuildSystemProperties">
+    <option name="modules">
+      <map>
+        <entry key="aoc-2026">
+          <value>
+            <ModuleState>
+              <option name="buildSystemId" value="LEININGEN" />
+              <option name="displayName" value="aoc-2026:0.1.0" />
+            </ModuleState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
