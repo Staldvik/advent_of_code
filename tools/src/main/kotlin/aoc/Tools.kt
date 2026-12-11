@@ -17,9 +17,7 @@ fun main(args: Array<String>) {
     val command = args.getOrNull(0) ?: error("Usage: <fetch|newDay> [year] [day]")
     val today = LocalDate.now(AOC_ZONE)
     val year = args.getOrNull(1)?.takeIf { it.isNotBlank() }?.toInt() ?: today.year
-    val day = args.getOrNull(2)?.takeIf { it.isNotBlank() }?.toInt()
-        ?: defaultDay(today)
-        ?: error("Not December - pass the day: -Pday=<n>")
+    val day = args.getOrNull(2)?.takeIf { it.isNotBlank() }?.toInt() ?: askDay(defaultDay(today))
     require(day in 1..daysIn(year)) { "$year has days 1..${daysIn(year)}, got $day" }
 
     val root = File("").absoluteFile
@@ -35,6 +33,20 @@ fun daysIn(year: Int) = if (year >= 2025) 12 else 25
 
 fun defaultDay(date: LocalDate): Int? =
     date.dayOfMonth.takeIf { date.monthValue == 12 && it <= daysIn(date.year) }
+
+/** println, not print: Gradle's rich console can hide a line without a line break. */
+private fun askDay(default: Int?): Int {
+    while (true) {
+        println(if (default != null) "Day [$default]:" else "Day:")
+        val answer = readlnOrNull() ?: error("No day given - pass -Pday=<n>")
+        parseDay(answer, default)?.let { return it }
+        println("Not a day: '$answer'")
+    }
+}
+
+/** Blank answer means the default; null when the answer is not a number (or blank without a default). */
+fun parseDay(answer: String, default: Int?): Int? =
+    answer.trim().ifEmpty { return default }.toIntOrNull()
 
 private fun fetch(root: File, year: Int, day: Int) {
     val token = System.getenv("AOC_SESSION_TOKEN")

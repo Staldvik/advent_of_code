@@ -1,4 +1,4 @@
-// ./gradlew fetch  [-Pday=3] [-Pyear=2026]  download input + any new examples (defaults: today)
+// ./gradlew fetch  [-Pday=3] [-Pyear=2026]  download input + any new examples (asks for the day, Enter = today)
 // ./gradlew newDay [-Pday=3] [-Pyear=2026]  fetch + create <year>/kotlin/src/dayXX/DayXX.kt from the template
 listOf("fetch", "newDay").forEach { command ->
     tasks.register<JavaExec>(command) {
@@ -7,5 +7,6 @@ listOf("fetch", "newDay").forEach { command ->
         mainClass.set("aoc.ToolsKt")
         workingDir = rootDir
         args(command, findProperty("year") ?: "", findProperty("day") ?: "")
+        standardInput = System.`in` // asks for the day when -Pday is not given
     }
 }

@@ -26,6 +26,15 @@ class ToolsTest {
     }
 
     @Test
+    fun `parses day answer, blank means default`() {
+        assertEquals(7, parseDay(" 7 ", 11))
+        assertEquals(11, parseDay("", 11))
+        assertEquals(11, parseDay("  ", 11))
+        assertNull(parseDay("", null))
+        assertNull(parseDay("seven", 11))
+    }
+
+    @Test
     fun `template gets day package`() {
         assertEquals("package day05\n\nfun main() {}", dayFromTemplate("package template\n\nfun main() {}", "day05"))
     }
