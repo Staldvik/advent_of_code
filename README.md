@@ -10,6 +10,10 @@ set -gx AOC_SESSION_TOKEN <session cookie>   # once, e.g. in ~/.config/fish/conf
 ./gradlew fetch           # later: picks up the part 2 examples after solving part 1
 ```
 
+You can also pass the token directly to either task with `-Ptoken=<token>`.
+The environment variable is used when the Gradle property is not provided; prefer it
+for sensitive tokens to avoid recording the token in shell history.
+
 Both ask for the day (Enter = today, US Eastern time); skip the question with `-Pday=<n>`. `-Pyear=<yyyy>` defaults to this year.
 Files land in `<year>/files/dayXX/` (git-ignored). Examples are never overwritten, so hand-made ones are safe.
 

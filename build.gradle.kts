@@ -7,6 +7,7 @@ listOf("fetch", "newDay").forEach { command ->
         mainClass.set("aoc.ToolsKt")
         workingDir = rootDir
         args(command, findProperty("year") ?: "", findProperty("day") ?: "")
+        findProperty("token")?.let { environment("AOC_SESSION_TOKEN", it) }
         standardInput = System.`in` // asks for the day when -Pday is not given
     }
 }
