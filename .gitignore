@@ -23,6 +23,10 @@ yarn-error.log*
 build/
 .kotlin/
 local.properties
+# Kotlin/Gradle compilation output
+**/kotlin/bin/
+/common/bin/
+/tools/bin/
 # older years kept inputs next to the code
 /*/kotlin/src/**/*.txt
 # clojure / leiningen
