@@ -7,15 +7,51 @@ import utils.testSolution
 
 fun main() {
     // null = not known yet, the check is skipped
-    val part1Expected: Long? = 1
+    val part1Expected: Long? = 16
     val part2Expected: Long? = null
 
-    val COLORS = "roygbv"
+    val COLORS = "roygbv".toList()
+
+    fun match(pattern: String, check: String): Boolean {
+        val repeatingPattern = pattern.repeat(check.length / pattern.length + 1)
+        return check.indices.all { pos -> check[pos] == '?' || check[pos] == repeatingPattern[pos] }
+    }
+
+    fun stringAt(arr: CharArray, n: Int): String {
+        val base = arr.size
+        val sb = StringBuilder()
+        var x = n
+        while (x >= 0) {
+            sb.append(arr[x % base])
+            x = x / base - 1
+        }
+        return sb.reverse().toString()
+    }
+
+    fun solve(line: String): Int {
+        val requiredLength = line.length
+        val unique = line.toSet().filter { it != '?' }
+
+        var sum = 0
+        var testPattern = ""
+
+        for (n in 0..1000000000) {
+            val testPattern = stringAt(COLORS.toCharArray(), n)
+            if (testPattern.startsWith("yryy")) {
+                testPattern.println("Starts right?")
+            }
+            if (match(testPattern, line)) {
+                return testPattern.length
+            }
+        }
+
+        throw Error("Eh: " + line)
+    }
 
     fun part1(input: List<String>): Long {
-        input.println("In")
+        input.println("Input")
 
-        return 0
+        return input.sumOf { solve(it) }.toLong()
     }
 
     fun part2(input: List<String>): Long {
