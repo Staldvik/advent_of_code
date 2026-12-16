@@ -5,6 +5,7 @@ import utils.permutationsWithRepetition
 import utils.println
 import utils.solve
 import utils.testSolution
+import java.util.Stack
 
 sealed interface Button {
     data class Append(val value: Int) : Button
@@ -45,9 +46,31 @@ sealed interface Button {
 
     }
 
-     fun applyTo(state: Int) {
+    fun applyTo(state: Int): Int {
+        return when (this) {
+            is Append -> when (state) {
+                0 -> value.toString()
+                else -> state.toString() + value.toString()
+            }.toInt()
 
+            is Multiply -> when (state) {
+                0 -> "0"
+                else -> (state * value).toString()
+            }.toInt()
+
+            is Divide -> when (state) {
+                0 -> "0"
+                else -> (state / value).toString()
+            }.toInt()
+
+            is Replace -> state.toString().replace(from.toString(), to.toString()).toInt()
+
+            is Oct -> state.toString(8).toInt()
+
+            is Backspace -> if (state.toString().length == 1) 0
+            else state.toString().substring(0, state.toString().length - 1).toInt()
         }
+    }
 }
 
 class Machine(val buttons: List<Button>, val maxDigits: Int? = null) {
@@ -71,52 +94,39 @@ class Machine(val buttons: List<Button>, val maxDigits: Int? = null) {
 fun main() {
     // null = not known yet, the check is skipped
     val part1Expected: Long? = 4268
-    val part2Expected: Long? = null
+    val part2Expected: Long? = 35332647
 
     fun part1(input: List<String>): Long {
-        val buttons = input[0].split(" ").map(Button::fromString)
-
-        val combinations = permutationsWithRepetition(buttons, 3)
-        val uniqueOutputs = mutableSetOf("0")
-
-        combinations.println("These combinations were found")
+        val machine = Machine.fromString(input[0])
+        val combinations = permutationsWithRepetition(machine.buttons, 3)
+        val uniqueOutputs = mutableSetOf(0)
 
         combinations.forEach { combination ->
-            var display = "0"
+            var state = 0
             for (button in combination) {
-                when (button) {
-                    is Button.Append -> display = when (display) {
-                        "0" -> button.value
-                        else -> display + button.value
-                    }.toString()
-
-                    is Button.Multiply -> display = when (display) {
-                        "0" -> "0"
-                        else -> display.toInt() * button.value
-                    }.toString()
-
-                    is Button.Divide -> display = when (display) {
-                        "0" -> "0"
-                        else -> display.toInt() / button.value
-                    }.toString()
-
-                    is Button.Replace -> display = display.replace(button.from.toString(), button.to.toString())
-                    is Button.Oct -> display = display.toInt().toString(8)
-                    is Button.Backspace -> display =
-                        if (display.length == 1) "0"
-                        else display.substring(0, display.length - 1)
-                }
+                state = button.applyTo(state)
             }
-            uniqueOutputs.add(display)
+            uniqueOutputs.add(state)
         }
-
-        buttons.println("Buttons found")
 
         return uniqueOutputs.sumOf { it.toLong() }
     }
 
     fun part2(input: List<String>): Long {
-        return 0
+        val machine = Machine.fromString(input[0], 4)
+        val visited = mutableSetOf<Int>()
+        val stack = Stack<Int>()
+        stack.add(0)
+
+        while (stack.isNotEmpty()) {
+            val next = stack.pop()
+            if (visited.contains(next)) continue
+            val reachable = machine.nextStates(next)
+            stack.addAll(reachable)
+            visited.add(next)
+        }
+
+        return visited.sumOf { it.toLong() }
     }
 
     val example = parseInput("example1")
